@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="todo-app">
+        <h1>Todo List</h1>
+
+        <div class="actions">
+            <input type="text" id="new-todo" placeholder="What needs to be done?">
+            <button id="add-todo">Add Todo</button>
+        </div>
+
+        <h2>À faire</h2>
+        <div id="todo-list"></div>
+
+        <h2>Fait</h2>
+        <div id="done-list"></div>
+    </div>
+
+    <script>
+        // Récupération des éléments du DOM
+        const addButton = document.getElementById('add-todo');      // Bouton "Ajouter"
+        const newTodoInput = document.getElementById('new-todo');   // Champ de texte pour une nouvelle tâche
+        const todoList = document.getElementById('todo-list');      // Liste des tâches à faire
+        const doneList = document.getElementById('done-list');      // Liste des tâches terminées
+
+        // Fonction qui construit le DOM d'une nouvelle tâche
+        const buildTaskDOM = (label) => {
+            const taskContainer = document.createElement('div'); // Conteneur de la tâche
+            taskContainer.className = 'todo-item';
+
+            const span = document.createElement('span');         // Texte de la tâche
+            span.textContent = label;
+
+            const actions = document.createElement('div');       // Conteneur pour les boutons (actions)
+            actions.className = 'todo-actions';
+
+            // Bouton "Done"
+            const checkButton = document.createElement('button');
+            checkButton.textContent = 'Done';
+            checkButton.addEventListener('click', () => {
+                // Déplace la tâche dans la liste des tâches terminées
+                doneList.appendChild(taskContainer);
+
+                // Ajoute une classe CSS pour styliser les tâches terminées
+                taskContainer.classList.add('done');
+
+                // Supprime le bouton "Done" pour éviter de recliquer dessus
+                checkButton.remove();
+            });
+
+            // Bouton "Delete"
+            const deleteButton = document.createElement('button');
+            deleteButton.textContent = 'Delete';
+            deleteButton.addEventListener('click', () => {
+                // Supprime complètement la tâche (que ce soit dans todoList ou doneList)
+                taskContainer.parentNode.removeChild(taskContainer);
+            });
+
+            // Ajout des boutons dans le conteneur d’actions
+            actions.appendChild(checkButton);
+            actions.appendChild(deleteButton);
+
+            // Construction du conteneur complet de la tâche
+            taskContainer.appendChild(span);
+            taskContainer.appendChild(actions);
+
+            // Ajout à la liste des tâches à faire
+            todoList.appendChild(taskContainer);
+        };
+
+        // Fonction appelée lorsqu'on veut ajouter une nouvelle tâche
+        const addTodoHandler = (event) => {
+            // On vérifie si :
+            // c'est une pression de touche différente de "Enter"
+            // OU si le champ de texte est vide
+            if ((event.type === 'keydown' && event.key !== 'Enter') || newTodoInput.value.trim() === '') {
+                return; 
+            }
+
+            // Crée une nouvelle tâche avec le texte entré
+            buildTaskDOM(newTodoInput.value.trim());
+
+            // Réinitialise le champ de saisie
+            newTodoInput.value = '';
+        };
+
+        // Ajout d'écouteurs sur les événements :
+        addButton.addEventListener('click', addTodoHandler);       // Clic sur le bouton "Add"
+        newTodoInput.addEventListener('keydown', addTodoHandler);  // Touche "Enter" dans le champ de texte
+</script>

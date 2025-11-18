@@ -1,0 +1,78 @@
+:root {
+  --primary-color: #4CAF50;
+  --secondary-color: #777777;
+  --font-color: #333;
+  --background-color: #f4f4f4;
+  --border-radius: 5px;
+  --border-color: #c0c0c0;
+}
+
+body {
+  position: relative;
+  width: 1360px;
+  margin: 0 auto;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--background-color);
+  color: var(--font-color);
+}
+
+h1 {
+  text-align: center;
+  margin-top: 20px;
+}
+
+button {
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  background-color: var(--primary-color);
+  color: white;
+}
+
+input[type="text"] {
+  padding: 10px;
+  width: 300px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+}
+
+.actions {
+  text-align: center;
+}
+
+.todo-item {
+  width: 400px;
+  margin: 20px auto;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+}
+
+.todo-actions {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  width: 30%;
+  margin-right: 20px;
+};
+
+.todo-item.done {
+  color: #ccc;
+  text-decoration: line-through;
+  display: flex;
+  align-items: center;
+}
+
+.todo-item.done span::before {
+  content: "✔ ";
+  color: green;
+  margin-right: 5px;
+}
+.todo-item.done span {
+  color: #ccc;               /* gris clair */
+  text-decoration: line-through; /* barré */
+}
